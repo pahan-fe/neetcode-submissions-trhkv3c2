@@ -1,0 +1,37 @@
+class MinStack {
+    constructor() {
+        this.minStack = []
+        this.stack = []
+    }
+
+    /**
+     * @param {number} val
+     * @return {void}
+     */
+    push(val) {
+        this.minStack.push(this.minStack.length === 0 || val < this.minStack[this.minStack.length - 1] ? val : this.minStack[this.minStack.length - 1])
+        this.stack.push(val)
+    }
+
+    /**
+     * @return {void}
+     */
+    pop() {
+       this.stack.pop()
+       this.minStack.pop()
+    }
+
+    /**
+     * @return {number}
+     */
+    top() {
+        return this.stack[this.stack.length - 1]
+    }
+
+    /**
+     * @return {number}
+     */
+    getMin() {
+        return this.minStack[this.minStack.length - 1]
+    }
+}
